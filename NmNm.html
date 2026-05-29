@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMNM</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Rajdhani:wght@300;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #ff0022;
+    --red-dim: #8a0010;
+    --red-glow: rgba(255,0,34,0.3);
+    --bg: #050505;
+    --surface: #0c0c0c;
+    --white: #e8e8e8;
+    --gray: #333;
+    --gray-light: #666;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,0,34,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,0,34,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 40px; }
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 3px,
+      rgba(0,0,0,0.15) 3px, rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 10;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 50px 24px 40px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--gray-light);
+    letter-spacing: 3px;
+    margin-bottom: 60px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .topbar-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero {
+    margin-bottom: 56px;
+    animation: fadeDown 0.7s ease 0.1s both;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    color: var(--red);
+    letter-spacing: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--red);
+    box-shadow: 0 0 6px var(--red);
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 18vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    color: var(--white);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-name::after {
+    content: 'NMNM';
+    position: absolute;
+    top: 3px; left: 3px;
+    color: var(--red);
+    clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+    opacity: 0;
+    animation: glitchSlice 5s infinite 2s;
+  }
+
+  @keyframes glitchSlice {
+    0%,88%,100% { opacity:0; transform:none; }
+    89% { opacity:0.8; transform:translate(-4px,0); }
+    91% { opacity:0; }
+    93% { opacity:0.6; transform:translate(4px,1px); }
+    95% { opacity:0; }
+  }
+
+  .hero-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--gray-light);
+    letter-spacing: 8px;
+    margin-top: 10px;
+  }
+
+  .hero-sub span { color: var(--red); }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--red), transparent);
+  }
+
+  .divider-line.right {
+    background: linear-gradient(to left, var(--red), transparent);
+  }
+
+  .divider-text {
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 4px;
+  }
+
+  .bio {
+    border-left: 2px solid var(--red);
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    background: linear-gradient(to right, rgba(255,0,34,0.04), transparent);
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .bio p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 300;
+    color: #aaa;
+    line-height: 1.8;
+  }
+
+  .bio p b { color: var(--white); font-weight: 600; }
+  .bio p .accent { color: var(--red); }
+
+  .stack {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gray-light);
+    margin-bottom: 20px;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .tag {
+    padding: 7px 16px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border: 1px solid var(--gray);
+    color: var(--gray-light);
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tag::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -100%;
+    width: 100%; height: 1px;
+    background: var(--red);
+    transition: left 0.3s;
+  }
+
+  .tag:hover {
+    border-color: var(--red);
+    color: var(--white);
+    box-shadow: 0 0 14px var(--red-glow);
+  }
+
+  .tag:hover::before { left: 0; }
+  .tag.hot { border-color: var(--red-dim); color: var(--red); }
+
+  .term {
+    background: #080808;
+    border: 1px solid #1a1a1a;
+    border-top: 2px solid var(--red);
+    padding: 24px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s ease 0.5s both;
+  }
+
+  .term-line { font-size: 13px; line-height: 2; }
+  .p1 { color: var(--red); }
+  .p2 { color: #555; }
+  .v  { color: #888; }
+  .vv { color: var(--white); }
+  .cur {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--red);
+    vertical-align: middle;
+    animation: pulse 1s infinite;
+    box-shadow: 0 0 8px var(--red);
+  }
+
+  .contact {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.6s both;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary { background: var(--red); color: #000; }
+  .btn-primary:hover { background: #fff; box-shadow: 0 0 24px var(--red-glow); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gray-light);
+    border: 1px solid var(--gray);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--red);
+    color: var(--white);
+    box-shadow: 0 0 14px var(--red-glow);
+  }
+
+  .footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #111;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #2a2a2a;
+    letter-spacing: 2px;
+    animation: fadeUp 0.7s ease 0.7s both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-16px); }
+    to   { opacity:1; transform:none; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:none; }
+  }
+
+  .corner {
+    position: fixed;
+    width: 60px; height: 60px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .corner-tl { top:20px; left:20px; border-top: 1px solid var(--red); border-left: 1px solid var(--red); }
+  .corner-br { bottom:20px; right:20px; border-bottom: 1px solid var(--red); border-right: 1px solid var(--red); }
+</style>
+</head>
+<body>
+
+<div class="corner corner-tl"></div>
+<div class="corner corner-br"></div>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <span>SYS://PROFILE</span>
+    <span class="topbar-dot"></span>
+    <span>ACCESS: GRANTED</span>
+  </div>
+
+  <div class="hero">
+    <div class="hero-tag">DEVELOPER // SECURITY</div>
+    <div class="hero-name">NMNM</div>
+    <div class="hero-sub">USER <span>NmNm</span></div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">ABOUT</div>
+    <div class="divider-line right"></div>
+  </div>
+
+  <div class="bio">
+    <p>
+      مبرمج وباحث أمني — أبني الأنظمة <b>وأفهم كيف تنكسر</b>.<br>
+      اهتمامي في <span class="accent">أمن المعلومات</span> والكود اللي يحل مشاكل حقيقية.<br>
+      ما أكتفي بالسطح — أنزل للعمق.
+    </p>
+  </div>
+
+  <div class="stack">
+    <div class="section-label">// SKILLS & TOOLS</div>
+    <div class="tags">
+      <span class="tag hot">PENTEST</span>
+      <span class="tag hot">INFOSEC</span>
+      <span class="tag hot">OSINT</span>
+      <span class="tag">PYTHON</span>
+      <span class="tag">BASH</span>
+      <span class="tag">LINUX</span>
+      <span class="tag">WEB DEV</span>
+      <span class="tag">REVERSE ENG.</span>
+      <span class="tag">NETWORKING</span>
+    </div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">TERMINAL</div>
+    <div class="divider-line right"></div>
+  </div>
+
+  <div class="term">
+    <div class="term-line"><span class="p1">NmNm@kali</span><span class="p2">:~$</span> <span class="vv">nmap -sV --script vuln target</span></div>
+    <div class="term-line"><span class="v">Starting scan... host is up (0.0012s latency)</span></div>
+    <div class="term-line"><span class="v">PORT   STATE  SERVICE  VERSION</span></div>
+    <div class="term-line"><span class="p1">22/tcp  open  ssh</span></div>
+    <div class="term-line"><span class="p1">80/tcp  open  http</span></div>
+    <div class="term-line"><span class="v">VULN: Critical — CVE detected</span></div>
+    <div class="term-line"><span class="p1">NmNm@kali</span><span class="p2">:~$</span> <span class="cur"></span></div>
+  </div>
+
+  <div class="section-label">// CONNECT</div>
+  <div class="contact">
+    <a href="#" class="btn btn-primary">DISCORD: NmNm</a>
+    <a href="#" class="btn btn-ghost">GITHUB</a>
+    <a href="#" class="btn btn-ghost">CTF PLAYER</a>
+  </div>
+
+  <div class="footer">
+    <span>© NMNM</span>
+    <span>root@NmNm // ALL RIGHTS RESERVED</span>
+  </div>
+
+</div>
+
+</body>
+</html>
